@@ -1,0 +1,209 @@
+{
+  "$schema": "./thuis.schema.json",
+  "version": 1,
+  "title": "Tablet van oma",
+  "updated": "2026-12-22",
+  "news": [
+    {
+      "id": "nos-algemeen",
+      "name": "NOS Nieuws",
+      "rss": "https://feeds.nos.nl/nosnieuwsalgemeen"
+    },
+    {
+      "id": "nos-binnenland",
+      "name": "Binnenland",
+      "rss": "https://feeds.nos.nl/nosnieuwsbinnenland"
+    },
+    {
+      "id": "nos-buitenland",
+      "name": "Buitenland",
+      "rss": "https://feeds.nos.nl/nosnieuwsbuitenland"
+    },
+    {
+      "id": "nos-opmerkelijk",
+      "name": "Opmerkelijk",
+      "rss": "https://feeds.nos.nl/nosnieuwsopmerkelijk"
+    },
+    {
+      "id": "nos-koningshuis",
+      "name": "Koningshuis",
+      "rss": "https://feeds.nos.nl/nosnieuwskoningshuis"
+    }
+  ],
+  "websites": [
+    {
+      "id": "npo-start",
+      "name": "NPO Start",
+      "url": "https://npo.nl/start",
+      "screen": "tv",
+      "color": "#C8611B",
+      "icon": "📺"
+    },
+    {
+      "id": "nos",
+      "name": "NOS",
+      "url": "https://nos.nl",
+      "screen": "news",
+      "color": "#B3261E",
+      "icon": "📰"
+    },
+    {
+      "id": "nos-teletekst",
+      "name": "Teletekst",
+      "url": "https://nos.nl/teletekst",
+      "screen": "news",
+      "color": "#1B1B1B",
+      "icon": "📟"
+    },
+    {
+      "id": "buienradar",
+      "name": "Buienradar",
+      "url": "https://www.buienradar.nl",
+      "screen": "other",
+      "color": "#1F5FA8",
+      "icon": "🌦️"
+    }
+  ],
+  "podcasts": [
+    {
+      "id": "van-rossem-jessen",
+      "name": "Maarten van Rossem & Tom Jessen",
+      "rss": "https://anchor.fm/s/21c734c4/podcast/rss",
+      "episodes": 5,
+      "color": "#6B4BA0"
+    },
+    {
+      "id": "boekestijn-de-wijk",
+      "name": "Boekestijn en De Wijk",
+      "rss": "https://www.omnycontent.com/d/playlist/8257a063-6be9-42fa-b892-acd4013b1255/183dc0a5-9b77-48f3-9970-acef00cf8471/790dd6fa-cb55-4956-ba88-acef00cfc0f6/podcast.rss",
+      "episodes": 5,
+      "color": "#6B4BA0"
+    },
+    {
+      "id": "volkskrant-elke-dag",
+      "name": "de Volkskrant Elke Dag",
+      "rss": "https://www.omnycontent.com/d/playlist/33dbd2dc-d464-471d-9feb-abae00330078/052ccb8e-7484-4095-bdba-acbc00f34a07/e1c18ea7-7349-4f07-a1e3-acbc00f36fe5/podcast.rss",
+      "episodes": 5,
+      "color": "#6B4BA0"
+    },
+    {
+      "id": "nrc-vandaag",
+      "name": "NRC Vandaag",
+      "rss": "https://rss.art19.com/vandaag",
+      "episodes": 5,
+      "color": "#6B4BA0"
+    },
+    {
+      "id": "oog-op-morgen",
+      "name": "Met het Oog op Morgen",
+      "rss": "https://podcast.npo.nl/feed/met-het-oog-op-morgen.xml",
+      "episodes": 5,
+      "color": "#6B4BA0"
+    },
+    {
+      "id": "napleiten",
+      "name": "Napleiten",
+      "rss": "https://www.omnycontent.com/d/playlist/8257a063-6be9-42fa-b892-acd4013b1255/90df5b0c-5e99-4080-be99-b06c008edeb8/63b9b779-5f8d-4a2d-83ab-b06c008edee2/podcast.rss",
+      "episodes": 5,
+      "color": "#6B4BA0"
+    }
+  ],
+  "books": [
+    {
+      "id": "niels-holgersson",
+      "title": "Niels Holgersson's wonderbare reis",
+      "author": "Selma Lagerlöf",
+      "epub": "https://www.gutenberg.org/ebooks/29320.epub.noimages",
+      "color": "#7A3B2E",
+      "year": 1906
+    },
+    {
+      "id": "eline-vere",
+      "title": "Eline Vere",
+      "author": "Louis Couperus",
+      "epub": "https://www.gutenberg.org/ebooks/19563.epub.noimages",
+      "color": "#7A3B2E",
+      "year": 1889
+    },
+    {
+      "id": "max-havelaar",
+      "title": "Max Havelaar",
+      "author": "Multatuli",
+      "epub": "https://www.gutenberg.org/ebooks/11024.epub.noimages",
+      "color": "#7A3B2E",
+      "year": 1860
+    },
+    {
+      "id": "woutertje-pieterse",
+      "title": "De geschiedenis van Woutertje Pieterse, deel 1",
+      "author": "Multatuli",
+      "epub": "https://www.gutenberg.org/ebooks/23796.epub.noimages",
+      "color": "#7A3B2E"
+    }
+  ],
+  "wishes": [
+    {
+      "id": "stroopwafels",
+      "name": "Stroopwafels",
+      "icon": "🧇"
+    },
+    {
+      "id": "appeltaart",
+      "name": "Appeltaart",
+      "icon": "🥧"
+    },
+    {
+      "id": "gevulde-koek",
+      "name": "Gevulde koek",
+      "icon": "🍪"
+    },
+    {
+      "id": "bloemen",
+      "name": "Bloemen",
+      "icon": "💐"
+    },
+    {
+      "id": "plantje",
+      "name": "Een plantje",
+      "icon": "🪴"
+    },
+    {
+      "id": "puzzelboekje",
+      "name": "Puzzelboekje",
+      "icon": "🧩"
+    },
+    {
+      "id": "koffie",
+      "name": "Samen koffie drinken",
+      "icon": "☕"
+    },
+    {
+      "id": "wandelen",
+      "name": "Samen wandelen",
+      "icon": "🚶"
+    },
+    {
+      "id": "bellen",
+      "name": "Even bellen",
+      "icon": "📞"
+    }
+  ],
+  "screens": {
+    "news": true,
+    "games": true,
+    "tv": true,
+    "radio": true,
+    "books": true,
+    "webcams": true,
+    "talk": false,
+    "wishes": true,
+    "messages": true,
+    "pet": true
+  },
+  "replaceBuiltIn": {
+    "news": false,
+    "radio": false,
+    "books": false,
+    "websites": false
+  }
+}
