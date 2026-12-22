@@ -1,31 +1,123 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "thuis.schema.json",
-  "title": "Thuis tablet configuration",
-  "description": "Content list for the Thuis tablet app. The app fetches this file, keeps the last valid copy, and ignores fields it does not know.",
+  "title": "thuis.json voor Seniortab",
   "type": "object",
   "required": [
     "version"
   ],
   "properties": {
     "version": {
-      "const": 1,
-      "description": "Format version. The app refuses files with a version it does not support and keeps its last valid copy."
+      "const": 1
     },
     "title": {
-      "type": "string",
-      "maxLength": 60,
-      "description": "Optional label for the caregiver, e.g. 'Tablet van oma'. Never put a surname or other personal details here: this file is public."
+      "type": "string"
     },
-    "updated": {
-      "type": "string",
-      "format": "date",
-      "description": "Optional. Shown in the settings screen so you can see which copy the tablet has."
+    "home": {
+      "type": "array",
+      "description": "Knoppen op het startscherm (altijd alfabetisch getoond)",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "screen"
+            ],
+            "properties": {
+              "screen": {
+                "enum": [
+                  "messages",
+                  "books",
+                  "news",
+                  "games",
+                  "radio",
+                  "wishes",
+                  "pet",
+                  "webcams"
+                ]
+              },
+              "name": {
+                "type": "string"
+              },
+              "icon": {
+                "type": "string"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "subtitle": {
+                "type": "string"
+              },
+              "icon": {
+                "type": "string",
+                "description": "Emoji"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$"
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^https://",
+                "description": "Website, opent in de ingebouwde browser"
+              },
+              "video": {
+                "type": "string",
+                "description": "YouTube video-id"
+              },
+              "playlist": {
+                "type": "string",
+                "description": "YouTube playlist-id"
+              },
+              "loop": {
+                "type": "boolean"
+              },
+              "title": {
+                "type": "string",
+                "description": "Titel bovenin het scherm"
+              },
+              "allow": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Extra domeinen die in de browser mogen"
+              }
+            },
+            "anyOf": [
+              {
+                "required": [
+                  "url"
+                ]
+              },
+              {
+                "required": [
+                  "video"
+                ]
+              },
+              {
+                "required": [
+                  "playlist"
+                ]
+              }
+            ]
+          }
+        ]
+      }
     },
     "news": {
       "type": "array",
-      "maxItems": 20,
-      "description": "RSS feeds shown on the Nieuws screen, in this order.",
       "items": {
         "type": "object",
         "required": [
@@ -33,114 +125,64 @@
           "name",
           "rss"
         ],
-        "additionalProperties": true,
         "properties": {
           "id": {
-            "$ref": "#/$defs/id"
+            "type": "string"
           },
           "name": {
-            "$ref": "#/$defs/label"
+            "type": "string"
           },
           "rss": {
-            "$ref": "#/$defs/https"
-          },
-          "openArticles": {
-            "type": "boolean",
-            "default": true,
-            "description": "Allow tapping a headline to open the full article in the in-app browser. The feed's domain is then allowed automatically."
-          }
-        }
-      }
-    },
-    "websites": {
-      "type": "array",
-      "maxItems": 60,
-      "description": "Big buttons that open a page in the in-app browser (with the app's own Terug/Thuis bar).",
-      "items": {
-        "type": "object",
-        "required": [
-          "id",
-          "name",
-          "url",
-          "screen"
-        ],
-        "additionalProperties": true,
-        "properties": {
-          "id": {
-            "$ref": "#/$defs/id"
-          },
-          "name": {
-            "$ref": "#/$defs/label"
-          },
-          "url": {
-            "$ref": "#/$defs/https"
-          },
-          "screen": {
-            "enum": [
-              "tv",
-              "news",
-              "webcams",
-              "games",
-              "other"
-            ],
-            "description": "Which screen the button appears on."
-          },
-          "color": {
-            "$ref": "#/$defs/color"
-          },
-          "icon": {
             "type": "string",
-            "maxLength": 8,
-            "description": "Optional emoji shown on the button."
+            "pattern": "^https://"
           },
-          "allowDomains": {
+          "source": {
+            "type": "string"
+          },
+          "allow": {
             "type": "array",
             "items": {
-              "type": "string",
-              "pattern": "^[a-z0-9.-]+\\.[a-z]{2,}$"
+              "type": "string"
             },
-            "maxItems": 10,
-            "description": "Extra domains this page may navigate to (e.g. a video player domain). The url's own domain is always allowed. Everything else is blocked."
+            "description": "Extra domeinen die in de browser mogen"
           }
         }
       }
     },
     "radio": {
       "type": "array",
-      "maxItems": 20,
-      "description": "Live radio stations. These are added after the built-in NPO stations unless replaceBuiltIn is true.",
       "items": {
         "type": "object",
         "required": [
-          "id",
           "name",
           "stream"
         ],
-        "additionalProperties": true,
         "properties": {
           "id": {
-            "$ref": "#/$defs/id"
+            "type": "string"
           },
           "name": {
-            "$ref": "#/$defs/label"
+            "type": "string"
           },
           "subtitle": {
-            "type": "string",
-            "maxLength": 30
+            "type": "string"
           },
           "stream": {
-            "$ref": "#/$defs/https",
-            "description": "Direct MP3 or AAC stream URL (not a web page)."
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "website": {
+            "type": "string"
           },
           "color": {
-            "$ref": "#/$defs/color"
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
           }
         }
       }
     },
     "podcasts": {
       "type": "array",
-      "maxItems": 20,
       "items": {
         "type": "object",
         "required": [
@@ -148,182 +190,158 @@
           "name",
           "rss"
         ],
-        "additionalProperties": true,
         "properties": {
           "id": {
-            "$ref": "#/$defs/id"
+            "type": "string"
           },
           "name": {
-            "$ref": "#/$defs/label"
+            "type": "string"
+          },
+          "subtitle": {
+            "type": "string"
           },
           "rss": {
-            "$ref": "#/$defs/https"
-          },
-          "episodes": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 20,
-            "default": 5,
-            "description": "How many of the newest episodes to show."
+            "type": "string",
+            "pattern": "^https://"
           },
           "color": {
-            "$ref": "#/$defs/color"
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          },
+          "series": {
+            "type": "boolean",
+            "description": "true: oudste aflevering eerst (afgeronde serie)"
           }
         }
       }
     },
-    "books": {
+    "webcams": {
       "type": "array",
-      "maxItems": 100,
-      "description": "DRM-free EPUB books. Each is downloaded once, converted for the large-print reader and kept on the tablet. Removing a book from the list removes it from the shelf.",
       "items": {
         "type": "object",
         "required": [
-          "id",
           "title",
-          "author",
-          "epub"
+          "items"
         ],
-        "additionalProperties": true,
         "properties": {
-          "id": {
-            "$ref": "#/$defs/id",
-            "description": "Keep this stable: the reading position is stored under it."
-          },
           "title": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 80
-          },
-          "author": {
-            "type": "string",
-            "maxLength": 60
-          },
-          "year": {
-            "type": "integer",
-            "minimum": 1000,
-            "maximum": 2100
-          },
-          "epub": {
-            "$ref": "#/$defs/https",
-            "description": "Direct download link to a DRM-free .epub file (max 30 MB)."
+            "type": "string"
           },
           "color": {
-            "$ref": "#/$defs/color"
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "subtitle": {
+                  "type": "string"
+                },
+                "icon": {
+                  "type": "string",
+                  "description": "Emoji"
+                },
+                "color": {
+                  "type": "string",
+                  "pattern": "^#[0-9A-Fa-f]{6}$"
+                },
+                "url": {
+                  "type": "string",
+                  "pattern": "^https://",
+                  "description": "Website, opent in de ingebouwde browser"
+                },
+                "video": {
+                  "type": "string",
+                  "description": "YouTube video-id"
+                },
+                "playlist": {
+                  "type": "string",
+                  "description": "YouTube playlist-id"
+                },
+                "loop": {
+                  "type": "boolean"
+                },
+                "title": {
+                  "type": "string",
+                  "description": "Titel bovenin het scherm"
+                },
+                "allow": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Extra domeinen die in de browser mogen"
+                }
+              }
+            }
           }
-        }
-      }
-    },
-    "replaceBuiltIn": {
-      "type": "object",
-      "additionalProperties": false,
-      "description": "Set a section to true to hide the app's built-in items for it and show only yours.",
-      "properties": {
-        "news": {
-          "type": "boolean"
-        },
-        "radio": {
-          "type": "boolean"
-        },
-        "books": {
-          "type": "boolean"
-        },
-        "websites": {
-          "type": "boolean"
-        }
-      }
-    },
-    "screens": {
-      "type": "object",
-      "additionalProperties": false,
-      "description": "Hide home-screen buttons this person doesn't need. Missing means shown.",
-      "properties": {
-        "news": {
-          "type": "boolean"
-        },
-        "games": {
-          "type": "boolean"
-        },
-        "tv": {
-          "type": "boolean"
-        },
-        "radio": {
-          "type": "boolean"
-        },
-        "books": {
-          "type": "boolean"
-        },
-        "webcams": {
-          "type": "boolean"
-        },
-        "talk": {
-          "type": "boolean"
-        },
-        "wishes": {
-          "type": "boolean"
-        },
-        "messages": {
-          "type": "boolean"
-        },
-        "pet": {
-          "type": "boolean"
         }
       }
     },
     "wishes": {
       "type": "array",
-      "maxItems": 40,
-      "description": "Things the person likes and would like visitors to bring or do, shown on the Wensen screen. Tapping one and confirming sends a short message to the family group in Delta Chat. The Delta Chat account itself lives on the tablet, never in this public file.",
       "items": {
         "type": "object",
         "required": [
           "id",
           "name"
         ],
-        "additionalProperties": true,
         "properties": {
           "id": {
-            "$ref": "#/$defs/id",
-            "description": "Keep stable: the 'already asked' state is stored under it."
+            "type": "string"
           },
           "name": {
-            "$ref": "#/$defs/label"
+            "type": "string"
           },
           "icon": {
-            "type": "string",
-            "maxLength": 8,
-            "description": "Emoji shown on the card."
-          },
-          "message": {
-            "type": "string",
-            "maxLength": 120,
-            "description": "Optional text for the family's message. Default: '<roepnaam> wil graag: <name>'."
+            "type": "string"
           }
         }
       }
-    }
-  },
-  "additionalProperties": true,
-  "$defs": {
-    "id": {
-      "type": "string",
-      "pattern": "^[a-z0-9][a-z0-9-]{0,39}$",
-      "description": "Lowercase letters, digits and hyphens. Must be unique within its list."
     },
-    "label": {
-      "type": "string",
-      "minLength": 1,
-      "maxLength": 40
-    },
-    "https": {
-      "type": "string",
-      "pattern": "^https://[^\\s]+$",
-      "maxLength": 500
-    },
-    "color": {
-      "type": "string",
-      "pattern": "^#[0-9A-Fa-f]{6}$",
-      "description": "Button colour. Use dark-enough colours: white text goes on top."
+    "books": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Ingebouwd boek: dik-trom, zoon-dik-trom, dik-trom-dorp, kleine-johannes, camera-obscura"
+          },
+          "title": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          },
+          "year": {
+            "type": [
+              "string",
+              "integer"
+            ]
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          },
+          "epub": {
+            "type": "string",
+            "pattern": "^https://",
+            "description": "Link naar een EPUB zonder DRM (dan is title verplicht)"
+          }
+        }
+      }
     }
   }
 }

@@ -1,170 +1,373 @@
 {
-  "$schema": "./thuis.schema.json",
   "version": 1,
-  "title": "Tablet van oma",
-  "updated": "2026-12-22",
-  "news": [
+  "title": "Seniortab",
+  "home": [
     {
-      "id": "nos-algemeen",
-      "name": "NOS Nieuws",
-      "rss": "https://feeds.nos.nl/nosnieuwsalgemeen"
+      "screen": "messages"
     },
     {
-      "id": "nos-binnenland",
-      "name": "Binnenland",
-      "rss": "https://feeds.nos.nl/nosnieuwsbinnenland"
+      "screen": "books"
     },
     {
-      "id": "nos-buitenland",
-      "name": "Buitenland",
-      "rss": "https://feeds.nos.nl/nosnieuwsbuitenland"
+      "name": "Haardvuur",
+      "icon": "🔥",
+      "color": "#A3401A",
+      "video": "lGNXVhMLw8o",
+      "loop": true
     },
     {
-      "id": "nos-opmerkelijk",
-      "name": "Opmerkelijk",
-      "rss": "https://feeds.nos.nl/nosnieuwsopmerkelijk"
+      "screen": "pet"
     },
     {
-      "id": "nos-koningshuis",
-      "name": "Koningshuis",
-      "rss": "https://feeds.nos.nl/nosnieuwskoningshuis"
+      "name": "Muziek '50-'65",
+      "icon": "🎶",
+      "color": "#4A3F8C",
+      "playlist": "PLwNwL58KSvtiyHpYHnjpH0y9w2dXJpf3_",
+      "title": "Muziek uit de jaren '50 en '60"
+    },
+    {
+      "screen": "news"
+    },
+    {
+      "name": "Oude foto's",
+      "icon": "🖼️",
+      "color": "#6B5A3E",
+      "url": "https://historischekringglanerbrug.eu/fotoalbums/"
+    },
+    {
+      "screen": "radio"
+    },
+    {
+      "screen": "games"
+    },
+    {
+      "name": "Televisie",
+      "icon": "📺",
+      "color": "#C8611B",
+      "url": "https://npo.nl/start"
+    },
+    {
+      "screen": "webcams"
+    },
+    {
+      "screen": "wishes"
     }
   ],
-  "websites": [
+  "news": [
     {
-      "id": "npo-start",
-      "name": "NPO Start",
-      "url": "https://npo.nl/start",
-      "screen": "tv",
-      "color": "#C8611B",
-      "icon": "📺"
+      "id": "algemeen",
+      "name": "Nieuws",
+      "rss": "https://feeds.nos.nl/nosnieuwsalgemeen",
+      "source": "NOS"
     },
     {
-      "id": "nos",
-      "name": "NOS",
-      "url": "https://nos.nl",
-      "screen": "news",
-      "color": "#B3261E",
-      "icon": "📰"
+      "id": "binnenland",
+      "name": "Binnenland",
+      "rss": "https://feeds.nos.nl/nosnieuwsbinnenland",
+      "source": "NOS"
     },
     {
-      "id": "nos-teletekst",
-      "name": "Teletekst",
-      "url": "https://nos.nl/teletekst",
-      "screen": "news",
-      "color": "#1B1B1B",
-      "icon": "📟"
+      "id": "buitenland",
+      "name": "Buitenland",
+      "rss": "https://feeds.nos.nl/nosnieuwsbuitenland",
+      "source": "NOS"
     },
     {
-      "id": "buienradar",
-      "name": "Buienradar",
-      "url": "https://www.buienradar.nl",
-      "screen": "other",
-      "color": "#1F5FA8",
-      "icon": "🌦️"
+      "id": "opmerkelijk",
+      "name": "Opmerkelijk",
+      "rss": "https://feeds.nos.nl/nosnieuwsopmerkelijk",
+      "source": "NOS"
+    },
+    {
+      "id": "sport",
+      "name": "Sport",
+      "rss": "https://feeds.nos.nl/nossportalgemeen",
+      "source": "NOS"
+    },
+    {
+      "id": "koningshuis",
+      "name": "Koningshuis",
+      "rss": "https://feeds.nos.nl/nosnieuwskoningshuis",
+      "source": "NOS"
+    },
+    {
+      "id": "enschede",
+      "name": "Enschede",
+      "rss": "https://www.tubantia.nl/enschede/rss.xml",
+      "source": "Tubantia",
+      "allow": [
+        "tubantia.nl",
+        "dpgmedia.nl",
+        "dpgmedia.net"
+      ]
+    }
+  ],
+  "radio": [
+    {
+      "id": "npo-radio-1",
+      "name": "NPO Radio 1",
+      "subtitle": "Nieuws en sport",
+      "stream": "https://icecast.omroep.nl/radio1-bb-mp3",
+      "website": "https://www.nporadio1.nl",
+      "color": "#B3261E"
+    },
+    {
+      "id": "npo-radio-2",
+      "name": "NPO Radio 2",
+      "subtitle": "Muziek",
+      "stream": "https://icecast.omroep.nl/radio2-bb-mp3",
+      "website": "https://www.nporadio2.nl",
+      "color": "#C8611B"
+    },
+    {
+      "id": "npo-radio-5",
+      "name": "NPO Radio 5",
+      "subtitle": "Evergreens",
+      "stream": "https://icecast.omroep.nl/radio5-bb-mp3",
+      "website": "https://www.nporadio5.nl",
+      "color": "#1F5FA8"
+    },
+    {
+      "id": "npo-klassiek",
+      "name": "NPO Klassiek",
+      "subtitle": "Klassieke muziek",
+      "stream": "https://icecast.omroep.nl/radio4-bb-mp3",
+      "website": "https://www.nporadio4.nl",
+      "color": "#6B4BA0"
     }
   ],
   "podcasts": [
     {
+      "id": "nieuw-leven",
+      "name": "Nieuw Leven",
+      "subtitle": "Trouw",
+      "rss": "https://www.omnycontent.com/d/playlist/33dbd2dc-d464-471d-9feb-abae00330078/7f2a0c79-ab92-4d04-b844-b4e80089c09c/41f2555b-1573-4e46-b3e6-b4e80089c4a4/podcast.rss"
+    },
+    {
+      "id": "julietbende",
+      "name": "De Julietbende",
+      "subtitle": "BN DeStem",
+      "rss": "https://www.omnycontent.com/d/playlist/33dbd2dc-d464-471d-9feb-abae00330078/f4b09c40-8a6f-4e57-a19b-b4b000e8a015/dca5ab7d-d8b0-438d-bf28-b4d300bd8ff7/podcast.rss"
+    },
+    {
+      "id": "universiteit-nl",
+      "name": "Universiteit van Nederland",
+      "subtitle": "Korte colleges",
+      "rss": "https://www.omnycontent.com/d/playlist/61ee9ca4-a1b2-4660-9651-b2b70035edf5/e3cbd078-9414-4691-b0f1-b2fe0110b4c7/f2f192d9-787a-4383-8c1a-b2fe0110b4d3/podcast.rss"
+    },
+    {
+      "id": "moordmysterie-cruise",
+      "name": "Het Moordmysterie: De Cruise",
+      "subtitle": "Dag en Nacht",
+      "rss": "https://www.omnycontent.com/d/playlist/61ee9ca4-a1b2-4660-9651-b2b70035edf5/d26d14a5-f135-46ac-be5f-b47100d4094c/9daadfef-fd7c-4a60-b8df-b47100d40d8f/podcast.rss"
+    },
+    {
+      "id": "lelijkste-flat",
+      "name": "De lelijkste flat van Amsterdam",
+      "subtitle": "Het Parool",
+      "rss": "https://www.omnycontent.com/d/playlist/33dbd2dc-d464-471d-9feb-abae00330078/ac7e146a-7c42-456a-b1be-b46a008f9ef2/50093175-3757-4f3e-999d-b46a008fa32c/podcast.rss"
+    },
+    {
+      "id": "nrc-uitgelicht",
+      "name": "NRC Uitgelicht",
+      "subtitle": "NRC",
+      "rss": "https://rss.art19.com/gerede-twijfel"
+    },
+    {
+      "id": "marc-marie-isa",
+      "name": "Marc-Marie & Isa vinden iets",
+      "subtitle": "Gesprek",
+      "rss": "https://omny.fm/shows/marc-marie-isa-vinden-iets/playlists/podcast.rss"
+    },
+    {
       "id": "van-rossem-jessen",
       "name": "Maarten van Rossem & Tom Jessen",
-      "rss": "https://anchor.fm/s/21c734c4/podcast/rss",
-      "episodes": 5,
-      "color": "#6B4BA0"
+      "subtitle": "Geschiedenis en nieuws",
+      "rss": "https://anchor.fm/s/21c734c4/podcast/rss"
     },
     {
-      "id": "boekestijn-de-wijk",
-      "name": "Boekestijn en De Wijk",
-      "rss": "https://www.omnycontent.com/d/playlist/8257a063-6be9-42fa-b892-acd4013b1255/183dc0a5-9b77-48f3-9970-acef00cf8471/790dd6fa-cb55-4956-ba88-acef00cfc0f6/podcast.rss",
-      "episodes": 5,
-      "color": "#6B4BA0"
+      "id": "oost-oosttribune",
+      "name": "Oosttribune",
+      "subtitle": "RTV Oost · voetbal",
+      "rss": "https://rtvoost.bbvms.com/vodcast/1756293678923269",
+      "color": "#B3122A"
     },
     {
-      "id": "volkskrant-elke-dag",
-      "name": "de Volkskrant Elke Dag",
-      "rss": "https://www.omnycontent.com/d/playlist/33dbd2dc-d464-471d-9feb-abae00330078/052ccb8e-7484-4095-bdba-acbc00f34a07/e1c18ea7-7349-4f07-a1e3-acbc00f36fe5/podcast.rss",
-      "episodes": 5,
-      "color": "#6B4BA0"
+      "id": "oost-amateurpodje",
+      "name": "Amateurpodje",
+      "subtitle": "RTV Oost · voetbal",
+      "rss": "https://rtvoost.bbvms.com/vodcast/1755158639717791",
+      "color": "#B3122A"
     },
     {
-      "id": "nrc-vandaag",
-      "name": "NRC Vandaag",
-      "rss": "https://rss.art19.com/vandaag",
-      "episodes": 5,
-      "color": "#6B4BA0"
+      "id": "oost-week",
+      "name": "De week van Overijssel",
+      "subtitle": "RTV Oost",
+      "rss": "https://rtvoost.bbvms.com/vodcast/1746778443348026",
+      "color": "#B3122A"
     },
     {
-      "id": "oog-op-morgen",
-      "name": "Met het Oog op Morgen",
-      "rss": "https://podcast.npo.nl/feed/met-het-oog-op-morgen.xml",
-      "episodes": 5,
-      "color": "#6B4BA0"
+      "id": "oost-terug-oosten",
+      "name": "Terug naar het Oosten",
+      "subtitle": "RTV Oost · serie",
+      "rss": "https://rtvoost.bbvms.com/vodcast/1768223559701291?useCanonicalImageURLs=true",
+      "color": "#B3122A",
+      "series": true
     },
     {
-      "id": "napleiten",
-      "name": "Napleiten",
-      "rss": "https://www.omnycontent.com/d/playlist/8257a063-6be9-42fa-b892-acd4013b1255/90df5b0c-5e99-4080-be99-b06c008edeb8/63b9b779-5f8d-4a2d-83ab-b06c008edee2/podcast.rss",
-      "episodes": 5,
-      "color": "#6B4BA0"
+      "id": "oost-chaletmoord",
+      "name": "De Chaletmoord",
+      "subtitle": "RTV Oost · serie",
+      "rss": "https://rtvoost.bbvms.com/vodcast/1764858561449406",
+      "color": "#B3122A",
+      "series": true
+    },
+    {
+      "id": "oost-papa",
+      "name": "Papa, ik wil je nooit meer zien",
+      "subtitle": "RTV Oost · serie",
+      "rss": "https://rtvoost.bbvms.com/vodcast/1749209668007047",
+      "color": "#B3122A",
+      "series": true
+    },
+    {
+      "id": "oost-ramp",
+      "name": "De ramp door jonge ogen",
+      "subtitle": "RTV Oost · serie",
+      "rss": "https://rtvoost.bbvms.com/vodcast/1746088707684733",
+      "color": "#B3122A",
+      "series": true
+    },
+    {
+      "id": "oost-oorlog",
+      "name": "De oorlog gaat nooit voorbij",
+      "subtitle": "RTV Oost · serie",
+      "rss": "https://rtvoost.bbvms.com/vodcast/1744294883167244",
+      "color": "#B3122A",
+      "series": true
+    },
+    {
+      "id": "oost-tekenjuf",
+      "name": "Moord op de tekenjuf",
+      "subtitle": "RTV Oost · serie",
+      "rss": "https://xml.rtvoost.nl/podcasts/Moord-op-de-tekenjuf.xml",
+      "color": "#B3122A",
+      "series": true
+    },
+    {
+      "id": "oost-oosterveld",
+      "name": "Moord op Het Oosterveld",
+      "subtitle": "RTV Oost · serie",
+      "rss": "https://xml.rtvoost.nl/podcasts/moord-op-het-oosterveld.xml",
+      "color": "#B3122A",
+      "series": true
+    },
+    {
+      "id": "oost-wolf",
+      "name": "Welkom Wolf",
+      "subtitle": "RTV Oost · serie",
+      "rss": "https://feeds.soundcloud.com/users/soundcloud:users:514769943/sounds.rss",
+      "color": "#B3122A",
+      "series": true
     }
   ],
-  "books": [
+  "webcams": [
     {
-      "id": "niels-holgersson",
-      "title": "Niels Holgersson's wonderbare reis",
-      "author": "Selma Lagerlöf",
-      "epub": "https://www.gutenberg.org/ebooks/29320.epub.noimages",
-      "color": "#7A3B2E",
-      "year": 1906
+      "title": "Afrika live",
+      "color": "#8A5A1E",
+      "items": [
+        {
+          "name": "Nimali Tarangire",
+          "subtitle": "Tanzania",
+          "url": "https://m.youtube.com/watch?v=EbdnE0I_Aoo"
+        },
+        {
+          "name": "The Hide, Hwange",
+          "subtitle": "Zimbabwe",
+          "url": "https://m.youtube.com/watch?v=ljLeMq_KXpY"
+        },
+        {
+          "name": "Senyati-waterpoel",
+          "subtitle": "Botswana",
+          "url": "https://m.youtube.com/watch?v=EdDdTrahHjI"
+        },
+        {
+          "name": "Campi ya Kanzi",
+          "subtitle": "Kenia",
+          "url": "https://m.youtube.com/watch?v=lPVH-2QMgtk"
+        },
+        {
+          "name": "Angama Amboseli",
+          "subtitle": "Kenia",
+          "url": "https://m.youtube.com/watch?v=i12eS_2YV-s"
+        },
+        {
+          "name": "Deteema Springs",
+          "subtitle": "Zimbabwe",
+          "url": "https://m.youtube.com/watch?v=m4cAV-_7YpY"
+        },
+        {
+          "name": "ol Donyo Lodge",
+          "subtitle": "Kenia",
+          "url": "https://m.youtube.com/watch?v=XsOU8JnEpNM&list=PL2NOmND0rLTtpaJbIGbzjhYlOR5QS0C1I"
+        },
+        {
+          "name": "Rosie's Pan",
+          "subtitle": "Zuid-Afrika",
+          "url": "https://m.youtube.com/watch?v=Cq2qCph6Lx8&list=PL2NOmND0rLTvBJ5J3O2HIrJmM4Z7tnCiC"
+        },
+        {
+          "name": "Mooiste momenten",
+          "subtitle": "Filmpjes",
+          "url": "https://m.youtube.com/watch?v=o03qhkm2nsc&list=PL2NOmND0rLTuPVmuq7zQJVSHeVdL933-k"
+        }
+      ]
     },
     {
-      "id": "eline-vere",
-      "title": "Eline Vere",
-      "author": "Louis Couperus",
-      "epub": "https://www.gutenberg.org/ebooks/19563.epub.noimages",
-      "color": "#7A3B2E",
-      "year": 1889
+      "title": "Meer dieren",
+      "items": [
+        {
+          "name": "🐠 Tropische vissen",
+          "subtitle": "Koraalrif · Explore.org",
+          "color": "#1F6E8C",
+          "url": "https://m.youtube.com/watch?v=DHUnz4dyb54"
+        },
+        {
+          "name": "🌊 Zeekoeien",
+          "subtitle": "Florida · Explore.org",
+          "color": "#2E6B8F",
+          "url": "https://m.youtube.com/watch?v=Fz6sl9YJZE0"
+        },
+        {
+          "name": "🐦 Vogeltjes",
+          "subtitle": "Voederplek · Cornell Lab",
+          "color": "#2E6B4F",
+          "url": "https://m.youtube.com/watch?v=x10vL6_47Dw"
+        },
+        {
+          "name": "🐱 Kittens",
+          "subtitle": "Kitkat Playroom",
+          "color": "#B8467A",
+          "url": "https://m.youtube.com/c/KitKatPlayroom/live"
+        }
+      ]
     },
     {
-      "id": "max-havelaar",
-      "title": "Max Havelaar",
-      "author": "Multatuli",
-      "epub": "https://www.gutenberg.org/ebooks/11024.epub.noimages",
-      "color": "#7A3B2E",
-      "year": 1860
-    },
-    {
-      "id": "woutertje-pieterse",
-      "title": "De geschiedenis van Woutertje Pieterse, deel 1",
-      "author": "Multatuli",
-      "epub": "https://www.gutenberg.org/ebooks/23796.epub.noimages",
-      "color": "#7A3B2E"
+      "title": "Wandelen door de wereld",
+      "items": [
+        {
+          "name": "🚶 Wandelingen",
+          "subtitle": "WALK.around",
+          "color": "#16787A",
+          "playlist": "UUMGe-jioMsW88D3jONj854A"
+        }
+      ]
     }
   ],
   "wishes": [
     {
-      "id": "lekkers-voor-richard",
-      "name": "Iets lekkers voor Richard",
-      "icon": "🍫"
-    },
-    {
-      "id": "lekkers-voor-esther",
-      "name": "Iets lekkers voor Esther",
-      "icon": "🍫"
-    },
-    {
       "id": "stroopwafels",
       "name": "Stroopwafels",
-      "icon": "🧇"
-    },
-    {
-      "id": "appeltaart",
-      "name": "Appeltaart",
-      "icon": "🥧"
-    },
-    {
-      "id": "gevulde-koek",
-      "name": "Gevulde koek",
       "icon": "🍪"
     },
     {
@@ -173,19 +376,29 @@
       "icon": "💐"
     },
     {
-      "id": "plantje",
-      "name": "Een plantje",
-      "icon": "🪴"
+      "id": "fruit",
+      "name": "Vers fruit",
+      "icon": "🍇"
     },
     {
-      "id": "puzzelboekje",
+      "id": "puzzelboek",
       "name": "Puzzelboekje",
       "icon": "🧩"
     },
     {
-      "id": "koffie",
-      "name": "Samen koffie drinken",
-      "icon": "☕"
+      "id": "drop",
+      "name": "Drop",
+      "icon": "🍬"
+    },
+    {
+      "id": "krant",
+      "name": "De krant",
+      "icon": "📰"
+    },
+    {
+      "id": "fotos",
+      "name": "Foto's van de kleinkinderen",
+      "icon": "📷"
     },
     {
       "id": "wandelen",
@@ -196,24 +409,28 @@
       "id": "bellen",
       "name": "Even bellen",
       "icon": "📞"
+    },
+    {
+      "id": "koffie",
+      "name": "Samen koffie drinken",
+      "icon": "☕"
     }
   ],
-  "screens": {
-    "news": true,
-    "games": true,
-    "tv": true,
-    "radio": true,
-    "books": true,
-    "webcams": true,
-    "talk": false,
-    "wishes": true,
-    "messages": true,
-    "pet": true
-  },
-  "replaceBuiltIn": {
-    "news": false,
-    "radio": false,
-    "books": false,
-    "websites": false
-  }
+  "books": [
+    {
+      "id": "dik-trom"
+    },
+    {
+      "id": "zoon-dik-trom"
+    },
+    {
+      "id": "dik-trom-dorp"
+    },
+    {
+      "id": "kleine-johannes"
+    },
+    {
+      "id": "camera-obscura"
+    }
+  ]
 }
