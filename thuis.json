@@ -143,6 +143,16 @@
   ],
   "wishes": [
     {
+      "id": "lekkers-voor-richard",
+      "name": "Iets lekkers voor Richard",
+      "icon": "🍫"
+    },
+    {
+      "id": "lekkers-voor-esther",
+      "name": "Iets lekkers voor Esther",
+      "icon": "🍫"
+    },
+    {
       "id": "stroopwafels",
       "name": "Stroopwafels",
       "icon": "🧇"
